@@ -1,0 +1,26 @@
+# GitHub 100MB file limit and 2GB push limit
+# 1. High-definition wedding video files (14.6 GB, exceeds GitHub 100MB limit)
+/video/
+*.mp4
+
+# 2. Private documents (PII / ID cards)
+*.pdf
+
+# 3. Raw camera master folders in root (~14 GB, exceeds GitHub 2GB push limit)
+# The web album uses the optimized high-res thumbs/ directory
+/wedding ceremony/
+/Asirbad both/
+/Reciption couple/
+/Reciption group/
+/single photo/
+/Others/
+
+# 4. Loose root files only
+/*.JPG
+/*.jpg
+/*.jpeg
+/*.png
+/*.unknown
+/*.m4a
+Album select list.docx
+selected-files.json

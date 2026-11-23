@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Avishek's Wedding Album & Story | শুভ পরিণয়</title>
+  
+  <!-- Google Fonts: Royal Serif, Bengali Serif, Romantic Script & Modern Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Cinzel:wght@500;600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Ambient Floating Rose Petals & Gold Dust Canvas -->
+  <canvas id="ambient-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <nav class="site-nav">
+    <div class="nav-container">
+      <a href="#hero" class="brand-monogram">
+        <div class="monogram-crest">AG</div>
+        <div class="brand-text">
+          <h1>Avishek's Wedding</h1>
+          <span>শুভ পরিণয় • 2024</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="#photobook"><span>📖</span> Photobook</a></li>
+        <li><a href="#gallery"><span>🖼</span> All Photos (1,258)</a></li>
+        <li><a href="#cinema"><span>🎬</span> Cinema & Videos</a></li>
+        <li><a href="#rituals"><span>🌺</span> Wedding Rituals</a></li>
+        <li><a href="#guestbook"><span>✍</span> Guestbook</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="btn-open-favs" class="btn-icon" title="View Favorite Photos">
+          <span>❤️</span>
+          <span id="fav-badge-count" class="badge-count" style="display: none;">0</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="hero" class="hero-section">
+    <div class="hero-backdrop-pattern"></div>
+    <div class="hero-content">
+      <div class="hero-grid">
+        <!-- Left Side: Wedding Titles & Details -->
+        <div class="hero-text-side">
+          <div style="font-size: 1.05rem; color: var(--gold-600); letter-spacing: 0.2em; margin-bottom: 6px;">
+            ॥ শ্রী শ্রী প্রজাপতয়ে নমঃ ॥
+          </div>
+          <div class="hero-bengali-tag">শুভ বিবাহ উৎসব</div>
+          <h1 class="hero-title">Avishek's Wedding Album</h1>
+          <div class="hero-subtitle">A Celebration of Eternal Love & Tradition</div>
+
+          <div class="ornament-divider" style="margin: 16px 0 20px 0;">
+            <span class="ornament-icon">⚜</span>
+          </div>
+
+          <div class="hero-dates-card" style="margin: 0 0 28px 0;">
+            <div class="date-item">
+              <span>💍</span>
+              <div><strong>Wedding Ceremony:</strong> 26th Nov 2024</div>
+            </div>
+            <div class="date-sep"></div>
+            <div class="date-item">
+              <span>👑</span>
+              <div><strong>Grand Reception:</strong> 29th Nov 2024</div>
+            </div>
+            <div class="date-sep"></div>
+            <div class="date-item">
+              <span>📍</span>
+              <div>West Bengal, India</div>
+            </div>
+          </div>
+
+          <div class="hero-actions" style="justify-content: flex-start;">
+            <a href="#photobook" class="btn-primary">
+              <span>📖</span> Open Interactive Photobook
+            </a>
+            <a href="#gallery" class="btn-secondary">
+              <span>🖼</span> Browse All 1,258 Photos
+            </a>
+            <a href="#cinema" class="btn-secondary">
+              <span>🎬</span> Watch Wedding Cinema
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Side: Featured Master Portrait DSC 8458 -->
+        <div class="hero-portrait-side">
+          <div class="hero-portrait-card" id="hero-featured-portrait" data-photo-id="500" title="Click to view DSC_8458 in ultra-high resolution">
+            <div class="hero-portrait-badge">
+              <span>★</span> <span>Featured Portrait • DSC_8458</span>
+            </div>
+            <div class="hero-portrait-inner">
+              <img src="thumbs/Reciption couple/DSC_8458.JPG" alt="Avishek & Shilpa - Reception Couple Portrait DSC_8458" onerror="this.src='Reciption couple/DSC_8458.JPG'">
+              <div class="hero-portrait-footer">
+                <div class="hero-portrait-title">Avishek & Shilpa</div>
+                <div class="hero-portrait-sub">
+                  <span>Grand Reception • Royal Stage</span>
+                  <span class="hero-portrait-hint">🔍 Click to Enlarge</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats Ribbon -->
+      <div class="hero-stats-ribbon">
+        <div class="stat-box">
+          <div class="stat-number">1,258</div>
+          <div class="stat-label">Master Photographs</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">113</div>
+          <div class="stat-label">Album Selected</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">5</div>
+          <div class="stat-label">Wedding Videos</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">7</div>
+          <div class="stat-label">Ceremonial Events</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Interactive Photobook / Flipbook Section -->
+  <section id="photobook" class="album-section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span>✨</span> Curated Highlights Album
+      </div>
+      <h2 class="section-title">The Virtual Photobook</h2>
+      <p class="section-subtitle">Turn the pages of the official hand-picked wedding album just like a royal coffee table book.</p>
+      <div class="ornament-divider">
+        <span class="ornament-icon">✤</span>
+      </div>
+    </div>
+
+    <div class="photobook-stage">
+      <!-- Toolbar -->
+      <div class="photobook-toolbar">
+        <div class="spread-selector-group">
+          <label for="spread-dropdown">Jump to Chapter:</label>
+          <select id="spread-dropdown" class="spread-dropdown">
+            <!-- Populated via JS -->
+          </select>
+        </div>
+
+        <div class="photobook-controls">
+          <button id="book-autoplay-btn" class="control-btn" title="Auto-flip pages">
+            <span>▶</span> <span>Auto-Flip Album</span>
+          </button>
+          <button id="book-fullscreen-btn" class="control-btn" title="View Fullscreen">
+            <span>⛶</span> <span>Fullscreen</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- The Double-Page Album Book -->
+      <div id="photobook-container" class="photobook-container">
+        <!-- Floating Left Navigation Arrow -->
+        <button id="book-prev-btn" class="book-nav-btn book-nav-prev" title="Previous Page">❮</button>
+
+        <!-- The Double Spread -->
+        <div class="photobook-spread">
+          <div id="page-left" class="page-left">
+            <!-- Left page content populated via JS -->
+          </div>
+
+          <div class="book-spine-shadow"></div>
+
+          <div id="page-right" class="page-right">
+            <!-- Right page content populated via JS -->
+          </div>
+        </div>
+
+        <!-- Floating Right Navigation Arrow -->
+        <button id="book-next-btn" class="book-nav-btn book-nav-next" title="Next Page">❯</button>
+      </div>
+
+      <!-- Filmstrip Thumbnails -->
+      <div id="spread-filmstrip" class="spread-filmstrip">
+        <!-- Thumbnails populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Complete Gallery Archive Section (1,258 Photos) -->
+  <section id="gallery" class="gallery-section">
+    <div class="gallery-container">
+      <div class="section-header">
+        <div class="section-tag">
+          <span>📸</span> Complete Photographic Archive
+        </div>
+        <h2 class="section-title">All Wedding Memories</h2>
+        <p class="section-subtitle">Explore every moment captured across 1,258 high-resolution master photographs.</p>
+        <div class="ornament-divider">
+          <span class="ornament-icon">⚜</span>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div id="gallery-tabs" class="gallery-tabs">
+        <!-- Tabs populated via JS -->
+      </div>
+
+      <!-- Gallery Toolbar -->
+      <div class="gallery-toolbar">
+        <div class="search-box-wrapper">
+          <span class="search-icon">🔍</span>
+          <input type="text" id="gallery-search" class="search-input" placeholder="Search by photo ID (e.g. 8437, 2899, 3326)...">
+        </div>
+
+        <div id="gallery-count-text" class="toolbar-stats">
+          Showing <strong>0</strong> memories
+        </div>
+
+        <div class="toolbar-actions">
+          <select id="gallery-sort" class="sort-select">
+            <option value="asc">Original Sequence (Asc)</option>
+            <option value="desc">Reverse Sequence (Desc)</option>
+          </select>
+
+          <div class="view-toggle-group">
+            <button id="view-masonry-btn" class="view-btn active" title="Masonry Collage View">☵</button>
+            <button id="view-uniform-btn" class="view-btn" title="Uniform Grid View">▦</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Photos Grid -->
+      <div id="photos-grid" class="photos-grid view-masonry">
+        <!-- Cards populated via JS -->
+      </div>
+
+      <!-- Load More Pagination -->
+      <div class="gallery-pagination">
+        <button id="btn-load-more" class="btn-load-more">
+          <span>↓</span> Load More Memories
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedding Cinema Theater Section (5 Videos) -->
+  <section id="cinema" class="cinema-section">
+    <div class="cinema-container">
+      <div class="section-header">
+        <div class="section-tag">
+          <span style="color: var(--gold-400);">🎬</span> Wedding Cinema
+        </div>
+        <h2 class="section-title">The Wedding Films</h2>
+        <p class="section-subtitle">Experience the sounds of ululation, laughter, Vedic chants, and joy in motion.</p>
+        <div class="ornament-divider">
+          <span class="ornament-icon">✤</span>
+        </div>
+      </div>
+
+      <div class="cinema-theater-box">
+        <!-- Player -->
+        <div class="video-player-wrapper">
+          <video id="wedding-video-player" controls preload="metadata">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+
+        <!-- Info Bar -->
+        <div class="video-info-bar">
+          <div class="video-title-group">
+            <h3 id="current-video-title">Wedding Cinema - Part 1</h3>
+            <p id="current-video-desc">Beginning of the grand wedding festivities</p>
+          </div>
+
+          <div class="video-actions">
+            <a id="video-download-btn" href="#" class="btn-theater-mode" download>
+              <span>⬇</span> Download Video
+            </a>
+            <button id="btn-theater-mode" class="btn-theater-mode">
+              <span>🏮</span> <span>Dim Lights (Theater)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Playlist Selector -->
+        <div id="cinema-playlist" class="cinema-playlist">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wedding Rituals & Story Section -->
+  <section id="rituals" class="rituals-section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span>🌺</span> Sacred Traditions
+      </div>
+      <h2 class="section-title">The Bengali Wedding Journey</h2>
+      <p class="section-subtitle">Understanding the rich symbolic rituals that united two souls and their families.</p>
+      <div class="ornament-divider">
+        <span class="ornament-icon">⚜</span>
+      </div>
+    </div>
+
+    <div class="rituals-timeline">
+      <div class="ritual-card">
+        <div class="ritual-step-num">01</div>
+        <h3 class="ritual-title">Gaye Holud & Snan</h3>
+        <div class="ritual-title-bn">গায়ে হলুদ ও স্নান</div>
+        <p class="ritual-desc">Turmeric paste brought from the groom’s family is gently applied to bless the couple with radiant glow and auspicious protection.</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">02</div>
+        <h3 class="ritual-title">Bor Boron & Swagatam</h3>
+        <div class="ritual-title-bn">বর বরণ ও শুভ আগমন</div>
+        <p class="ritual-desc">The groom arrives in royal attire with his procession and is warmly welcomed with brass lamps, sweets, and ceremonial pranam.</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">03</div>
+        <h3 class="ritual-title">Saat Paake & Subho Drishti</h3>
+        <div class="ritual-title-bn">সাতপাকে ঘোরা ও শুভদৃষ্টি</div>
+        <p class="ritual-desc">Carried on a wooden stool (Piri) by her brothers, the bride circles the groom seven times before removing the betel leaves for their first eye contact.</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">04</div>
+        <h3 class="ritual-title">Mala Badal</h3>
+        <div class="ritual-title-bn">মালাবদল</div>
+        <p class="ritual-desc">The joyful garland exchange where friends lift both bride and groom in friendly competition, sealing their mutual acceptance.</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">05</div>
+        <h3 class="ritual-title">Kanya Sampradan & Yajna</h3>
+        <div class="ritual-title-bn">কন্যা সম্প্রদান ও যজ্ঞ</div>
+        <p class="ritual-desc">The sacred handing over of the bride and chanting of Vedic mantras before the sacred fire (Agni Sakshi) with offerings of puffed rice (Khoi Poda).</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">06</div>
+        <h3 class="ritual-title">Sindoor Daan</h3>
+        <div class="ritual-title-bn">সিঁদুর দান ও ঘোমটা</div>
+        <p class="ritual-desc">The supreme moment when the groom applies red vermilion to the bride's parting with a gold coin or ring, crowning her as his life partner.</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">07</div>
+        <h3 class="ritual-title">Asirbad Ceremony</h3>
+        <div class="ritual-title-bn">আশীর্বাদ পর্ব</div>
+        <p class="ritual-desc">Family elders touch the heads of the newlyweds with sacred paddy grains and Durba grass, showering blessings for health, wealth, and prosperity.</p>
+      </div>
+
+      <div class="ritual-card">
+        <div class="ritual-step-num">08</div>
+        <h3 class="ritual-title">Preetibhoj Reception</h3>
+        <div class="ritual-title-bn">প্রীতিভোজ ও সংবর্ধনা</div>
+        <p class="ritual-desc">A grand evening feast where friends, relatives, and well-wishers gather to celebrate the union in festive joy, music, and royal elegance.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Virtual Guestbook & Blessings Wall Section -->
+  <section id="guestbook" class="guestbook-section">
+    <div class="section-header">
+      <div class="section-tag">
+        <span>✍</span> Guestbook
+      </div>
+      <h2 class="section-title">Blessings & Well Wishes</h2>
+      <p class="section-subtitle">Leave your heartfelt blessings and warm wishes for Avishek and Shilpa.</p>
+      <div class="ornament-divider">
+        <span class="ornament-icon">✤</span>
+      </div>
+    </div>
+
+    <div class="guestbook-layout">
+      <!-- Input Form -->
+      <div class="guestbook-form-card">
+        <h3 class="form-title">Send Your Blessings</h3>
+        <form id="blessing-form">
+          <div class="form-group">
+            <label for="blessing-name">Your Full Name</label>
+            <input type="text" id="blessing-name" class="form-control" placeholder="e.g. Joydev Ghosh" required>
+          </div>
+          <div class="form-group">
+            <label for="blessing-relation">Your Relationship</label>
+            <input type="text" id="blessing-relation" class="form-control" placeholder="e.g. Family / Friend / Colleague">
+          </div>
+          <div class="form-group">
+            <label for="blessing-message">Blessing or Message</label>
+            <textarea id="blessing-message" class="form-control" placeholder="Write your heartfelt blessings for the newlywed couple..." required></textarea>
+          </div>
+          <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+            <span>🌸</span> Shower Blessings
+          </button>
+        </form>
+      </div>
+
+      <!-- Blessings Wall -->
+      <div id="blessings-wall" class="blessings-wall-container">
+        <!-- Populated via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-header">
+      <div class="lightbox-meta">
+        <h3 id="lightbox-photo-title">Photo Name</h3>
+        <span id="lightbox-photo-meta">Category • Full Resolution</span>
+      </div>
+
+      <div class="lightbox-actions">
+        <button id="lightbox-zoom-in" class="lightbox-tool-btn" title="Zoom In (+)">🔍+</button>
+        <button id="lightbox-zoom-out" class="lightbox-tool-btn" title="Zoom Out (-)">🔍-</button>
+        <button id="lightbox-zoom-reset" class="lightbox-tool-btn" title="Reset Zoom">1:1</button>
+        <button id="lightbox-slideshow-btn" class="lightbox-tool-btn" title="Play Slideshow">▶</button>
+        <button id="lightbox-fav-btn" class="lightbox-tool-btn" title="Add to Favorites">🤍</button>
+        <a id="lightbox-download-btn" href="#" class="lightbox-tool-btn" download title="Download Full Resolution">⬇</a>
+        <button id="lightbox-close-btn" class="lightbox-tool-btn" title="Close Lightbox (Esc)">✕</button>
+      </div>
+    </div>
+
+    <div class="lightbox-viewport">
+      <button id="lightbox-prev-btn" class="lightbox-nav-btn lightbox-prev" title="Previous Photo (Left Arrow)">❮</button>
+      
+      <div id="lightbox-img-container" class="lightbox-img-container">
+        <img id="lightbox-img" src="" alt="High Resolution Photo">
+      </div>
+
+      <button id="lightbox-next-btn" class="lightbox-nav-btn lightbox-next" title="Next Photo (Right Arrow)">❯</button>
+    </div>
+  </div>
+
+  <!-- Favorites Drawer -->
+  <aside id="favorites-drawer" class="favorites-drawer">
+    <div class="drawer-header">
+      <h3>My Favorite Memories</h3>
+      <button id="btn-close-favs" class="btn-icon">✕</button>
+    </div>
+
+    <div id="fav-list-container" class="drawer-body">
+      <!-- Populated via JS -->
+    </div>
+
+    <div class="drawer-footer">
+      <button id="btn-copy-favs" class="btn-primary" style="justify-content: center;">
+        <span>📋</span> Copy Selected Photo IDs
+      </button>
+      <button id="btn-clear-favs" class="btn-secondary" style="justify-content: center;">
+        <span>🧹</span> Clear All Favorites
+      </button>
+    </div>
+  </aside>
+
+  <!-- Floating Ambient Music Widget -->
+  <div id="music-widget" class="music-floating-widget" title="Toggle Wedding Background Music">
+    <div id="music-disk" class="music-disk">
+      <span>🎶</span>
+    </div>
+    <div class="music-info">
+      <span id="music-track-title" class="music-track-title">Shehnai & Sitar Raga</span>
+      <span id="music-status" class="music-status">Click to Play Ambient Music</span>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-crest">⚜ Avishek's Wedding ⚜</div>
+    <div class="footer-bengali-verse">
+      "যদি তোর ডাক শুনে কেউ না আসে তবে একলা চল রে —<br>
+      আজ থেকে যুগল পথে এক সাথে চিরতরে।"
+    </div>
+    <p style="color: var(--gold-400); font-size: 0.95rem;">
+      Wedding: 26th November 2024 • Reception: 29th November 2024
+    </p>
+    <div class="footer-copy">
+      Crafted with love for Avishek & Family • All 1,258 Photographs & 5 Wedding Videos Preserved Eternally
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="gallery-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
