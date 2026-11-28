@@ -11,11 +11,11 @@ const albumSelections = {
 };
 
 const categories = [
-  { id: 'wedding', folder: 'wedding ceremony', name: 'Wedding Ceremony', nameBn: 'বিবাহ অনুষ্ঠান', date: '2024-11-26', desc: 'Sacred Vedic rituals, Bor Boron, Subho Drishti, Mala Badal, and Sindoor Daan' },
+  { id: 'wedding', folder: 'wedding ceremony', name: 'Wedding Ceremony', nameBn: 'বিবাহ অনুষ্ঠান', date: '2024-11-27', desc: 'Sacred Vedic rituals, Bor Boron, Subho Drishti, Mala Badal, and Sindoor Daan' },
   { id: 'asirbad', folder: 'Asirbad both', name: 'Asirbad Blessing', nameBn: 'আশীর্বাদ পর্ব', date: '2024-11-29', desc: 'Auspicious elder blessings with Dhan-Dubba and traditional rituals' },
   { id: 'couple', folder: 'Reciption couple', name: 'Reception Couple', nameBn: 'প্রীতিভোজ দম্পতি', date: '2024-11-29', desc: 'Royal couple portraits on the floral decorated stage' },
   { id: 'group', folder: 'Reciption group', name: 'Reception Guests', nameBn: 'প্রীতিভোজ অতিথি ও পরিবার', date: '2024-11-29', desc: 'Precious moments with beloved family members, relatives, and guests' },
-  { id: 'single', folder: 'single photo', name: 'Solo Portraits', nameBn: 'একক প্রতিকৃতি', date: '2024-11-26', desc: 'Portraits of Avishek, Shilpa, and loved ones in ethnic attire' },
+  { id: 'single', folder: 'single photo', name: 'Solo Portraits', nameBn: 'একক প্রতিকৃতি', date: '2024-11-27', desc: 'Portraits of Avishek, Shilpa, and loved ones in ethnic attire' },
   { id: 'others', folder: 'Others', name: 'Candid & Moments', nameBn: 'অন্যান্য স্মৃতি', date: '2024-11-29', desc: 'Candid smiles, venue illuminations, and joyful celebration vibes' }
 ];
 
@@ -188,9 +188,9 @@ const jsContent = 'window.WEDDING_DATA = ' + JSON.stringify({
     brideBn: 'শিল্পা',
     title: "Avishek & Shilpa's Wedding Album",
     titleBn: 'অভিষেক ও শিল্পার শুভ বিবাহ ও স্মৃতি অ্যালবাম',
-    weddingDate: '2024-11-26',
-    weddingDateStr: '26th November 2024',
-    weddingDateBn: '১০ই অগ্রহায়ণ, ১৪৩১ (২৬ নভেম্বর ২০২৪)',
+    weddingDate: '2024-11-27',
+    weddingDateStr: '27th November 2024',
+    weddingDateBn: '১১ই অগ্রহায়ণ, ১৪৩১ (২৭ নভেম্বর ২০২৪)',
     receptionDate: '2024-11-29',
     receptionDateStr: '29th November 2024',
     receptionDateBn: '১৩ই অগ্রহায়ণ, ১৪৩১ (২৯ নভেম্বর ২০২৪)',
