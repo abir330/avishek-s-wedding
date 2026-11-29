@@ -230,6 +230,21 @@
     dom.bookAutoPlayBtn.addEventListener('click', toggleBookAutoPlay);
     dom.bookFullscreenBtn.addEventListener('click', toggleBookFullscreen);
 
+    // Touch Swipe Navigation on Mobile for Photobook
+    let bookTouchStartX = 0;
+    let bookTouchEndX = 0;
+    dom.photobookContainer.addEventListener('touchstart', (e) => {
+      bookTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    dom.photobookContainer.addEventListener('touchend', (e) => {
+      bookTouchEndX = e.changedTouches[0].screenX;
+      const diff = bookTouchEndX - bookTouchStartX;
+      if (Math.abs(diff) > 40) {
+        if (diff < 0) nextSpread();
+        else prevSpread();
+      }
+    }, { passive: true });
+
     // Initial Render
     renderSpread(0);
   }
@@ -273,7 +288,7 @@
       <div class="page-header-info">
         <div class="page-category-badge">ETERNAL MEMORIES • 2024</div>
         <h3 class="page-spread-title">${spread.titleBn}</h3>
-        <div class="page-spread-title-bn">Avishek's Wedding Collection</div>
+        <div class="page-spread-title-bn">Avishek & Shilpa's Wedding Collection</div>
       </div>
       <div class="spread-gallery-layout ${getLayoutClass(spread.rightPhotos.length)}">
         ${renderSpreadPhotosHtml(spread.rightPhotos)}
@@ -751,6 +766,24 @@
       state.lightbox.isPanning = false;
       container.classList.remove('panning');
     });
+
+    // Touch Swipe Navigation on Mobile for Lightbox
+    let lbTouchStartX = 0;
+    let lbTouchEndX = 0;
+    dom.lightboxModal.addEventListener('touchstart', (e) => {
+      if (state.lightbox.zoom > 1) return;
+      lbTouchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+
+    dom.lightboxModal.addEventListener('touchend', (e) => {
+      if (state.lightbox.zoom > 1) return;
+      lbTouchEndX = e.changedTouches[0].screenX;
+      const diff = lbTouchEndX - lbTouchStartX;
+      if (Math.abs(diff) > 45) {
+        if (diff < 0) nextLightboxPhoto();
+        else prevLightboxPhoto();
+      }
+    }, { passive: true });
   }
 
   function openLightboxById(photoId) {
@@ -765,9 +798,24 @@
     resetZoom();
 
     const photo = DATA.photos[index];
-    dom.lightboxImg.src = photo.path;
+    
+    // Instant display: load thumb first, then seamlessly upgrade to full master res if available
+    const initialSrc = photo.hasThumb ? photo.thumb : photo.path;
+    dom.lightboxImg.src = initialSrc;
+
+    // Asynchronously try full-res original if thumb was loaded first
+    if (photo.hasThumb && photo.path !== photo.thumb) {
+      const fullImg = new Image();
+      fullImg.onload = () => {
+        if (state.lightbox.isOpen && state.lightbox.currentIndex === index) {
+          dom.lightboxImg.src = photo.path;
+        }
+      };
+      fullImg.src = photo.path;
+    }
+
     dom.lightboxTitle.textContent = `${photo.cleanId} • ${photo.categoryName}`;
-    dom.lightboxMeta.textContent = `${photo.categoryNameBn} • Original Master Resolution • ${photo.sizeFormatted}`;
+    dom.lightboxMeta.textContent = `${photo.categoryNameBn} • ${photo.sizeFormatted}`;
     dom.lightboxDownloadBtn.href = encodeURI(photo.path);
     dom.lightboxDownloadBtn.download = photo.filename;
 
@@ -1004,8 +1052,9 @@
     window.addEventListener('resize', resize);
     resize();
 
-    // Create initial gentle drifting petals
-    for (let i = 0; i < 28; i++) {
+    // Optimize particle count for mobile screens to save battery & maintain 60fps
+    const particleCount = window.innerWidth < 768 ? 10 : 26;
+    for (let i = 0; i < particleCount; i++) {
       particles.push(createParticle());
     }
 
@@ -1076,10 +1125,39 @@
     requestAnimationFrame(renderCanvas);
   }
 
+  function initMobileMenu() {
+    const toggleBtn = document.getElementById('btn-mobile-menu');
+    const menu = document.getElementById('mobile-nav-menu');
+    const icon = document.getElementById('mobile-menu-icon');
+    if (!toggleBtn || !menu) return;
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('open');
+      if (icon) icon.textContent = isOpen ? '✕' : '☰';
+    });
+
+    // Close menu when clicking any navigation link
+    menu.querySelectorAll('.mobile-nav-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.classList.remove('open');
+        if (icon) icon.textContent = '☰';
+      });
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!toggleBtn.contains(e.target) && !menu.contains(e.target) && menu.classList.contains('open')) {
+        menu.classList.remove('open');
+        if (icon) icon.textContent = '☰';
+      }
+    });
+  }
+
   /* ==========================================================================
      Application Bootstrapper
      ========================================================================== */
   document.addEventListener('DOMContentLoaded', () => {
+    initMobileMenu();
     initPhotobook();
     initGallery();
     initFavoritesDrawer();

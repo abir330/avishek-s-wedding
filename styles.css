@@ -1894,6 +1894,52 @@ textarea.form-control {
   to { transform: translateY(0); opacity: 1; }
 }
 
+/* Mobile Menu Toggle & Drawer */
+.mobile-menu-toggle {
+  display: none;
+}
+.mobile-nav-menu {
+  display: none;
+  background: rgba(255, 253, 250, 0.98);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(216, 178, 94, 0.35);
+  padding: 12px 24px 20px;
+  box-shadow: 0 10px 24px rgba(43, 8, 15, 0.08);
+}
+.mobile-nav-menu.open {
+  display: block;
+  animation: slideDownNav 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes slideDownNav {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.mobile-nav-links {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mobile-nav-link {
+  text-decoration: none;
+  color: var(--text-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: var(--transition-fast);
+  border: 1px solid transparent;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link:active {
+  background: var(--gold-100);
+  color: var(--maroon-800);
+  border-color: var(--gold-300);
+}
+
 /* ==========================================================================
    Responsive Breakpoints
    ========================================================================== */
@@ -1924,6 +1970,153 @@ textarea.form-control {
   .nav-links {
     display: none;
   }
+  .mobile-menu-toggle {
+    display: flex;
+  }
+  .nav-container {
+    padding: 10px 16px;
+  }
+  .brand-text h1 {
+    font-size: 1.1rem;
+  }
+  .brand-text span {
+    font-size: 0.65rem;
+  }
+  .monogram-crest {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  /* Hero Section on Mobile */
+  .hero-section {
+    padding: 40px 16px 36px;
+    min-height: auto;
+  }
+  .hero-grid {
+    gap: 28px;
+    margin-bottom: 24px;
+  }
+  .hero-bengali-tag {
+    font-size: 1.15rem;
+    letter-spacing: 0.08em;
+    padding: 2px 14px;
+  }
+  .hero-title {
+    font-size: clamp(1.85rem, 8vw, 2.75rem);
+    line-height: 1.2;
+    margin: 10px 0 6px;
+  }
+  .hero-subtitle {
+    font-size: clamp(1.35rem, 6vw, 1.85rem);
+    margin-bottom: 14px;
+  }
+  .hero-dates-card {
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px 18px;
+    border-radius: var(--radius-md);
+    width: 100%;
+    margin: 16px 0 24px;
+    box-sizing: border-box;
+  }
+  .date-sep {
+    display: none;
+  }
+  .date-item {
+    font-size: 0.875rem;
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-actions {
+    width: 100%;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .btn-primary, .btn-secondary {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+    font-size: 0.95rem;
+    box-sizing: border-box;
+  }
+  .hero-portrait-card {
+    max-width: 100%;
+    border-radius: 16px;
+    padding: 8px;
+    margin: 0 auto;
+  }
+  .hero-portrait-inner {
+    border-radius: 12px;
+    aspect-ratio: 4 / 5;
+  }
+  .hero-portrait-badge {
+    top: 14px;
+    right: 14px;
+    font-size: 0.7rem;
+    padding: 4px 10px;
+  }
+  .hero-portrait-title {
+    font-size: 1.1rem;
+  }
+  .hero-portrait-sub {
+    font-size: 0.75rem;
+  }
+  .hero-stats-ribbon {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    padding: 14px 10px;
+    margin-top: 24px;
+  }
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+  }
+
+  /* Photobook on Mobile */
+  .album-section {
+    padding: 50px 14px;
+  }
+  .section-header {
+    margin-bottom: 28px;
+  }
+  .section-title {
+    font-size: 1.85rem;
+  }
+  .section-subtitle {
+    font-size: 0.9rem;
+  }
+  .photobook-stage {
+    perspective: none;
+  }
+  .photobook-toolbar {
+    padding: 12px;
+    gap: 10px;
+  }
+  .spread-selector-group {
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .spread-dropdown {
+    width: 100%;
+    font-size: 0.8rem;
+    padding: 8px 12px;
+  }
+  .photobook-controls {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .control-btn {
+    flex: 1;
+    justify-content: center;
+    font-size: 0.775rem;
+    padding: 8px 6px;
+  }
   .photobook-container {
     height: auto;
     padding: 8px;
@@ -1935,17 +2128,220 @@ textarea.form-control {
     display: none;
   }
   .page-left, .page-right {
-    padding: 16px;
-    height: 380px;
+    padding: 14px;
+    height: auto;
+    min-height: 280px;
+  }
+  .page-spread-title {
+    font-size: 1.2rem;
+  }
+  .page-spread-title-bn {
+    font-size: 0.85rem;
+  }
+  .spread-gallery-layout {
+    gap: 8px;
+    margin: 12px 0;
+  }
+  .layout-single {
+    min-height: 200px;
+  }
+  .layout-double {
+    grid-template-columns: 1fr 1fr;
+    min-height: 180px;
+  }
+  .layout-triple, .layout-quad {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
+    min-height: 200px;
+  }
+  .spread-photo-card {
+    min-height: 120px;
   }
   .book-nav-btn {
-    width: 42px;
-    height: 42px;
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+    top: auto;
+    bottom: -19px;
+    transform: none;
   }
-  .book-nav-prev { left: 4px; }
-  .book-nav-next { right: 4px; }
+  .book-nav-btn:hover {
+    transform: scale(1.05);
+  }
+  .book-nav-prev { left: 20%; }
+  .book-nav-next { right: 20%; }
+  .spread-filmstrip {
+    margin-top: 36px;
+    padding: 14px 4px;
+  }
+  .filmstrip-item {
+    flex: 0 0 95px;
+    height: 60px;
+  }
+
+  /* Gallery Section on Mobile (High Performance 2-Column Grid) */
+  .gallery-section {
+    padding: 50px 12px;
+  }
+  .gallery-tabs {
+    gap: 6px;
+    padding-bottom: 8px;
+  }
+  .gallery-tab-btn {
+    padding: 8px 14px;
+    font-size: 0.8rem;
+  }
+  .gallery-toolbar {
+    padding: 12px;
+    gap: 10px;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .search-box-wrapper {
+    max-width: 100%;
+  }
+  .toolbar-actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .sort-select {
+    flex: 1;
+    font-size: 0.8rem;
+  }
+  .photos-grid.view-masonry,
+  .photos-grid.view-uniform {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 8px !important;
+  }
+  .grid-photo-card {
+    border-radius: 6px;
+    aspect-ratio: 1 / 1;
+  }
+  .card-overlay {
+    opacity: 1;
+    background: linear-gradient(180deg, rgba(0,0,0,0.12) 0%, transparent 40%, rgba(0,0,0,0.72) 100%);
+    padding: 8px;
+  }
+  .badge-curated {
+    font-size: 0.6rem;
+    padding: 2px 6px;
+  }
+  .card-photo-title {
+    font-size: 0.72rem;
+  }
+  .card-photo-meta {
+    font-size: 0.6rem;
+    gap: 4px;
+  }
+  .card-fav-btn {
+    width: 28px;
+    height: 28px;
+    font-size: 0.8rem;
+  }
+  .btn-load-more {
+    width: 100%;
+    justify-content: center;
+    padding: 12px 20px;
+  }
+
+  /* Cinema on Mobile */
+  .cinema-section {
+    padding: 50px 14px;
+  }
+  .video-info-bar {
+    padding: 12px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .video-title-group h3 {
+    font-size: 1.1rem;
+  }
+  .video-actions {
+    width: 100%;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .btn-theater-mode {
+    font-size: 0.78rem;
+    padding: 6px 12px;
+  }
+  .cinema-playlist {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 14px;
+  }
+
+  /* Rituals on Mobile */
+  .rituals-section {
+    padding: 50px 14px;
+  }
+  .rituals-timeline {
+    gap: 14px;
+  }
+  .ritual-card {
+    padding: 20px 16px;
+  }
+
+  /* Guestbook on Mobile */
+  .guestbook-section {
+    padding: 50px 14px;
+  }
+  .guestbook-form-card {
+    padding: 20px 16px;
+  }
+  .form-control {
+    font-size: 16px; /* Prevents auto-zoom in iOS Safari */
+  }
+
+  /* Lightbox on Mobile */
+  .lightbox-header {
+    padding: 10px 12px;
+    gap: 8px;
+  }
+  .lightbox-meta h3 {
+    font-size: 0.9rem;
+  }
+  .lightbox-meta span {
+    font-size: 0.65rem;
+  }
+  .lightbox-actions {
+    gap: 4px;
+  }
+  .lightbox-tool-btn {
+    width: 32px;
+    height: 32px;
+    font-size: 0.75rem;
+  }
+  .lightbox-nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+  }
+  .lightbox-prev { left: 6px; }
+  .lightbox-next { right: 6px; }
+
+  /* Floating Music Widget on Mobile */
   .music-floating-widget {
-    bottom: 16px;
-    left: 16px;
+    bottom: 14px;
+    left: 14px;
+    padding: 6px 12px 6px 6px;
+    gap: 8px;
+  }
+  .music-disk {
+    width: 36px;
+    height: 36px;
+    font-size: 0.85rem;
+  }
+  .music-track-title {
+    font-size: 0.72rem;
+  }
+  .music-status {
+    font-size: 0.62rem;
+  }
+
+  /* Favorites Drawer on Mobile */
+  .favorites-drawer {
+    max-width: 100%;
   }
 }
