@@ -660,8 +660,11 @@
       card.dataset.videoId = video.id;
 
       card.innerHTML = `
-        <div class="playlist-thumb-placeholder">
-          <span>🎬</span>
+        <div class="playlist-thumb-wrapper">
+          <img src="${encodeURI(video.thumb || '')}" alt="${video.title}" class="playlist-thumb-img" loading="lazy" onerror="this.parentElement.innerHTML='<div class=\\'playlist-thumb-placeholder\\'><span>🎬</span></div>'">
+          <div class="playlist-play-overlay">
+            <span class="playlist-play-icon">▶</span>
+          </div>
         </div>
         <div class="playlist-info">
           <h4>${video.title}</h4>
@@ -689,6 +692,9 @@
 
     state.currentVideoId = videoId;
     dom.videoPlayer.src = encodeURI(video.path);
+    if (video.thumb) {
+      dom.videoPlayer.poster = encodeURI(video.thumb);
+    }
     dom.videoTitle.textContent = `${video.title} (${video.titleBn})`;
     dom.videoDesc.textContent = `${video.desc} • File Size: ${video.size} • High Definition`;
     dom.videoDownloadLink.href = encodeURI(video.path);

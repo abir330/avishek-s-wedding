@@ -63,7 +63,8 @@ const videos = [
   { id: 'v5', file: 'part 55.mp4', title: 'Wedding Cinema - Part 5', titleBn: 'বিবাহ সিনেমা - পর্ব ৫', duration: 'Full Length HD', size: '2.83 GB', desc: 'Grand Reception gala, couple stage celebration & guest greetings' }
 ].map(v => ({
   ...v,
-  path: 'video/' + v.file
+  path: 'video/' + v.file,
+  thumb: 'thumbs/video/' + v.file.replace('.mp4', '.jpg')
 }));
 
 // Create thematic photobook spreads using the 113 selected photos

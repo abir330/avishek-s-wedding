@@ -20799,7 +20799,8 @@ window.WEDDING_DATA = {
       "duration": "Full Length HD",
       "size": "2.96 GB",
       "desc": "Beginning of the grand wedding festivities, morning rituals & music",
-      "path": "video/part 11.mp4"
+      "path": "video/part 11.mp4",
+      "thumb": "thumbs/video/part 11.jpg"
     },
     {
       "id": "v2",
@@ -20809,7 +20810,8 @@ window.WEDDING_DATA = {
       "duration": "Full Length HD",
       "size": "4.05 GB",
       "desc": "Bor Boron, groom reception, and sacred mantras before the altar",
-      "path": "video/part 22.mp4"
+      "path": "video/part 22.mp4",
+      "thumb": "thumbs/video/part 22.jpg"
     },
     {
       "id": "v3",
@@ -20819,7 +20821,8 @@ window.WEDDING_DATA = {
       "duration": "Full Length HD",
       "size": "2.58 GB",
       "desc": "Subho Drishti, Mala Badal, Saat Paake Ghaura & Sindoor Daan",
-      "path": "video/part 33.mp4"
+      "path": "video/part 33.mp4",
+      "thumb": "thumbs/video/part 33.jpg"
     },
     {
       "id": "v4",
@@ -20829,7 +20832,8 @@ window.WEDDING_DATA = {
       "duration": "Full Length HD",
       "size": "2.16 GB",
       "desc": "Kanya Sampradan, elder blessings, Bodhubaran and joyous feast",
-      "path": "video/part 44.mp4"
+      "path": "video/part 44.mp4",
+      "thumb": "thumbs/video/part 44.jpg"
     },
     {
       "id": "v5",
@@ -20839,7 +20843,8 @@ window.WEDDING_DATA = {
       "duration": "Full Length HD",
       "size": "2.83 GB",
       "desc": "Grand Reception gala, couple stage celebration & guest greetings",
-      "path": "video/part 55.mp4"
+      "path": "video/part 55.mp4",
+      "thumb": "thumbs/video/part 55.jpg"
     }
   ]
 };
