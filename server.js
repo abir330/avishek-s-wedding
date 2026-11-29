@@ -82,7 +82,7 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, () => {
   const url = `http://localhost:${PORT}`;
   console.log('========================================================');
-  console.log(`🌸 Avishek's Wedding Album Server Running at ${url}`);
+  console.log(`🌸 Avishek & Shilpa's Wedding Album Server Running at ${url}`);
   console.log('========================================================');
   console.log('Streaming support enabled for 1,258 photos and 5 videos.');
   console.log('Press Ctrl+C to stop.\n');
